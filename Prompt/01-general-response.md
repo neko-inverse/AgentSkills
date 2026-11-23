@@ -1,4 +1,4 @@
-[返回提示词目录](README.md) · [查看导出原文](../sources/flowus/prompts.md)
+[返回提示词目录](README.md) · [查看导出原文](../.archive/flowus/prompts.md)
 
 # 01｜通用回答规则
 

@@ -6,9 +6,9 @@
 
 | 原文 | 归档 | 阅读入口 | UTF-8 字节数 |
 | --- | --- | --- | ---: |
-| [SKILLS](https://flowus.cn/efc8ce71-9dde-4159-b655-cade58a615d3) | [skills.md](skills.md) | [技能目录](../../docs/skills/README.md) | 1600 |
-| [AI智能体](https://flowus.cn/b533a1ee-9074-498e-a47f-06b315ed8229) | [agents.md](agents.md) | [智能体目录](../../docs/agents/README.md) | 26414 |
-| [提示词](https://flowus.cn/d37a5b4a-dc49-4a53-895a-0a6d3ef46cb8) | [prompts.md](prompts.md) | [提示词目录](../../prompts/README.md) | 16005 |
+| [SKILLS](https://flowus.cn/efc8ce71-9dde-4159-b655-cade58a615d3) | [skills.md](skills.md) | [技能目录](../../SKILLS/README.md) | 1600 |
+| [AI智能体](https://flowus.cn/b533a1ee-9074-498e-a47f-06b315ed8229) | [agents.md](agents.md) | [智能体目录](../../Agents/README.md) | 26414 |
+| [提示词](https://flowus.cn/d37a5b4a-dc49-4a53-895a-0a6d3ef46cb8) | [prompts.md](prompts.md) | [提示词目录](../../Prompt/README.md) | 16005 |
 
 ## 与在线正文核对
 
@@ -25,7 +25,7 @@
 [manifest.json](manifest.json) 记录三个原始成员名称、来源 URL、字节数和 SHA-256。运行：
 
 ```sh
-python scripts/check_content.py
+python check_content.py
 ```
 
 校验会检查归档摘要、阅读版映射、条目数量、本地链接与阅读版代码围栏。若根目录仍有对应 ZIP，还会逐字节比对其中的 Markdown；不联网、不读取凭证、不安装依赖。
