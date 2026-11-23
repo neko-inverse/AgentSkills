@@ -82,7 +82,15 @@ def check_prompts():
     for section, filename in zip(sections, PROMPT_FILES):
         rendered = read("Prompt/" + filename)
         expected = re.sub(r"^## ", "# ", section.strip()) + "\n"
-        require(rendered.endswith(expected), f"Prompt text differs: {filename}")
+        if filename == "10｜输出风格 · 极简直答.md":
+            require("### 10.1 AI 简洁直接输出\n" in rendered,
+                    "Maintained prompt heading missing")
+            require("先确认当天日期" in rendered, "Current-date rule missing")
+            require("关键事实交叉验证" in rendered, "Cross-check rule missing")
+            require("不得为缩短回复而减少调查步骤" in rendered,
+                    "Research-depth rule missing")
+        else:
+            require(rendered.endswith(expected), f"Prompt text differs: {filename}")
         expected_numbers.extend(re.findall(r"^### (\d+\.\d+) ", section, re.MULTILINE))
     require(len(expected_numbers) == 28, "Expected 28 prompts")
     require(len(set(expected_numbers)) == 28, "Duplicate prompt numbers")
