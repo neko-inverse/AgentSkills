@@ -8,22 +8,22 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
 AGENT_FILES = (
-    ("智能体拆分决策树", "architecture/decomposition-decision-tree.md"),
-    ("AI智能体架构设计的系统性知识体系", "architecture/architecture-knowledge-system.md"),
-    ("Codex 系统提示词（自定义指令）", "codex/codex-custom-instructions.md"),
-    ("Codex使用Subagent", "codex/codex-subagents.md"),
+    ("智能体拆分决策树", "architecture/智能体拆分决策树.md"),
+    ("AI智能体架构设计的系统性知识体系", "architecture/AI智能体架构设计的系统性知识体系.md"),
+    ("Codex 系统提示词（自定义指令）", "codex/Codex 系统提示词（自定义指令）.md"),
+    ("Codex使用Subagent", "codex/Codex使用Subagent.md"),
 )
 PROMPT_FILES = (
-    "01-general-response.md",
-    "02-deep-thinking.md",
-    "03-character-poses.md",
-    "04-comic-storyboards.md",
-    "05-holiday-themes.md",
-    "06-style-transfer.md",
-    "07-avatar-design.md",
-    "08-portrait-selfies.md",
-    "09-agent-collaboration.md",
-    "10-concise-output.md",
+    "01｜通用回答规则.md",
+    "02｜深度思考与提示词优化.md",
+    "03｜生图 · 角色动作与表情.md",
+    "04｜生图 · 漫画分镜.md",
+    "05｜生图 · 节日主题.md",
+    "06｜生图 · 视觉风格转换.md",
+    "07｜生图 · 头像设计.md",
+    "08｜生图 · 人像摄影与自拍.md",
+    "09｜Agent 协作与代码审查.md",
+    "10｜输出风格 · 极简直答.md",
 )
 
 
@@ -56,7 +56,7 @@ def check_sources():
 
 
 def check_agents():
-    source = read(".archive/flowus/agents.md")
+    source = read(".archive/flowus/AI智能体.md")
     starts = [source.index("### " + title + "\n") for title, filename in AGENT_FILES]
     require(starts == sorted(starts), "Agent section order changed")
     for index, (title, filename) in enumerate(AGENT_FILES):
@@ -75,7 +75,7 @@ def check_agents():
 
 
 def check_prompts():
-    source = read(".archive/flowus/prompts.md")
+    source = read(".archive/flowus/提示词.md")
     sections = re.split(r"(?=^## \d{2}｜)", source, flags=re.MULTILINE)[1:]
     require(len(sections) == len(PROMPT_FILES), "Expected ten prompt categories")
     expected_numbers = []
@@ -91,11 +91,11 @@ def check_prompts():
 def check_skills():
     source = read(".archive/flowus/skills.md")
     groups = re.split(r"(?=^## )", source, flags=re.MULTILINE)[1:]
-    categories = ("engineering", "communication", "geolocation", "finance", "marketing")
-    require(len(groups) == len(categories), "Expected five skill categories")
+    require(len(groups) == 5, "Expected five skill categories")
     total = 0
-    for category, group in zip(categories, groups):
-        document = read(f"SKILLS/community/{category}.md")
+    for group in groups:
+        category = group.splitlines()[0].removeprefix("## ")
+        document = read(f"SKILLS/community-skills/{category}.md")
         for name, description, url in re.findall(
             r"^### (.+)\n\n> (.+)\n\n\[github\.com\]\(([^)]+)\)", group, re.MULTILINE
         ):

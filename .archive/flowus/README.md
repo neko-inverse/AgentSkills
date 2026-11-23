@@ -7,8 +7,8 @@
 | 原文 | 归档 | 阅读入口 | UTF-8 字节数 |
 | --- | --- | --- | ---: |
 | [SKILLS](https://flowus.cn/efc8ce71-9dde-4159-b655-cade58a615d3) | [skills.md](skills.md) | [技能目录](../../SKILLS/README.md) | 1600 |
-| [AI智能体](https://flowus.cn/b533a1ee-9074-498e-a47f-06b315ed8229) | [agents.md](agents.md) | [智能体目录](../../Agents/README.md) | 26414 |
-| [提示词](https://flowus.cn/d37a5b4a-dc49-4a53-895a-0a6d3ef46cb8) | [prompts.md](prompts.md) | [提示词目录](../../Prompt/README.md) | 16005 |
+| [AI智能体](https://flowus.cn/b533a1ee-9074-498e-a47f-06b315ed8229) | [AI智能体.md](AI智能体.md) | [智能体目录](../../Agents/README.md) | 26414 |
+| [提示词](https://flowus.cn/d37a5b4a-dc49-4a53-895a-0a6d3ef46cb8) | [提示词.md](提示词.md) | [提示词目录](../../Prompt/README.md) | 16005 |
 
 ## 与在线正文核对
 
