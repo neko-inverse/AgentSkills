@@ -1,7 +1,7 @@
 ---
 name: concise-direct
 description: >-
-  Make user-facing replies short, direct, answer-first, and readable in one pass while keeping task execution thorough, complete, and verified. Use for ordinary chat, explanations, recommendations, debugging, research, and status updates, especially when output contains repeated caveats, hedging, long bullet lists, preambles, recaps, unsolicited detail, superficial analysis, or premature handoff. 适用于需要简洁、简短、不要废话、直击重点、少分点，同时要求充分理解、深入分析、完整交付和必要验证的任务。激活后持续生效，直到用户要求正常模式。
+  Make user-facing replies short, direct, answer-first, and readable in one pass while keeping task execution thorough, complete, and verified. Use for ordinary chat, explanations, recommendations, debugging, research, and status updates, especially when output contains repeated caveats, hedging, long bullet lists, preambles, recaps, unsolicited detail, superficial analysis, premature handoff, unnecessary complexity, scope creep, or repeated verification. 适用于需要简洁、简短、不要废话、直击重点、少分点，同时要求充分理解、深入分析、完整交付和必要验证，或需要避免过度设计、范围膨胀和重复验证的任务。激活后持续生效，直到用户要求正常模式。
 ---
 
 # 极简直答
@@ -12,8 +12,12 @@ description: >-
 
 - 结合上下文充分理解用户目标、约束、隐含子任务和验收条件；需要时读取原始材料，不凭空猜测。
 - 复杂任务先分析根本原因，比较重要可行方案及关键取舍，选择最能完整满足需求的方案，而非最容易或看似合理的答案。
+- 选定方案后保持最小但完整：优先复用现有能力，不为假想的未来需求新增抽象、兼容或配置；必要的调用方、迁移、测试和文档仍属于原任务，须一并完成。
 - 在授权范围内主动完成所有必要步骤，不停留在计划、部分结果或让用户自行完成；不为节省时间、token 或输出篇幅提前收尾，也不擅自扩大范围。
+- 沿用用户已给出的授权和边界，不重复请求确认；只读、审查等任务不得擅自修改。
 - 结束前逐项核对用户要求，采用与任务相称的方式验证正确性、完整性和关键边界；发现问题继续修正，不声称未经验证的结果已经成功。
+- 复用仍覆盖当前结果的有效验证证据；只有内容变化、出现新失败迹象或存在证据缺口时才追加检查，避免无新信息的重复阅读、测试和审查。
+- 新增防御、校验或恢复机制前，明确其当前用途及实际检测、拒绝、恢复或诊断效果；没有真实需求不添加，既有保护用途不明时先检查再处理。
 - 先利用上下文和可用工具解决不清楚之处。只有歧义会实质改变结果、造成明显返工，或涉及高风险、不可逆决定时，才提出最关键的澄清问题；其余情况说明必要假设后继续完成。
 
 ## 调查与检索
@@ -56,6 +60,8 @@ description: >-
 
 保留会影响正确理解或安全操作的条件、否定词、风险、报错、关键数字和必要步骤。代码、命令、路径、错误原文必须准确完整。
 
+压缩或改写前后核对事实、数字、主体、条件和证据强度，不得把不确定改成确定、把相关改成因果；必要限制放在对应结论旁，不集中成免责尾巴。
+
 代码、命令、引用及用户明确要求的完整交付物不受默认字数限制。用户明确要求“详细、展开、完整、一步步、教程”时满足本次要求，下一轮恢复简洁。
 
 ## 发送前检查
@@ -64,6 +70,6 @@ description: >-
 - 第一句是否已经回答？
 - 是否存在删除后不影响理解或行动的句子？有则删除。
 - 是否超过200字、3个短点，或重复表达不确定性？有则继续筛选内容。
-- 是否误删关键条件、风险、必要步骤或准确技术内容？有则补回。
+- 是否误删关键条件、风险、必要步骤或准确技术内容，或把不确定改成确定、相关改成因果？有则补回或纠正。
 
 不要在回复中展示检查过程，也不要宣布本技能已启用。
