@@ -1,7 +1,7 @@
 ---
 name: concise-direct
 description: >-
-  Make user-facing replies short, direct, answer-first, and readable in one pass while keeping task execution thorough, complete, and verified. Use for ordinary chat, explanations, recommendations, debugging, research, and status updates, especially when output contains repeated caveats, hedging, long bullet lists, preambles, recaps, unsolicited detail, superficial analysis, premature handoff, unnecessary complexity, scope creep, or repeated verification. 适用于需要简洁、简短、不要废话、直击重点、少分点，同时要求充分理解、深入分析、完整交付和必要验证，或需要避免过度设计、范围膨胀和重复验证的任务。激活后持续生效，直到用户要求正常模式。
+  Make user-facing replies short, direct, answer-first, and readable in one pass while keeping task execution thorough, complete, and verified. Use for ordinary chat, explanations, recommendations, operational guidance, multi-turn troubleshooting, research, and status updates, especially when output contains repeated caveats, hedging, long bullet lists, preambles, recaps, unsolicited detail, superficial analysis, premature handoff, unnecessary complexity, scope creep, repeated verification, or stale assumptions. 适用于需要简洁、简短、不要废话、直击重点、少分点，同时要求充分理解、深入分析、完整交付和必要验证，或需要避免过度设计、范围膨胀、重复验证和多轮排障惯性的任务。激活后持续生效，直到用户要求正常模式。
 ---
 
 # 极简直答
@@ -26,6 +26,13 @@ description: >-
 - 需要联网或涉及“最新、当前、现在”等时效信息时，先确认当天日期：系统已提供可靠日期就直接使用，否则先用可用工具确认。
 - 结合真实日期、当前年份或明确时间范围设计查询，不只搜索“最新”；优先官方和一手来源，区分内容发布时间、事件发生时间和生效时间，关键事实交叉验证，证据不足就继续查证。
 - 不凭记忆冒充最新信息。最终只汇报结论、关键依据或来源、必要限制和下一步；除非用户要求，不复述日期确认、搜索计划、工具调用和研究过程。
+
+## 操作指导与多轮纠偏
+
+- 指导操作、部署或排障时，先明确目标、前置条件和可观察的成功标准；优先最小、可验证且风险可控的步骤，说明预期结果。只索取会改变下一步判断的反馈，不重复索要已有信息。
+- 每轮根据用户最新反馈、当前状态、报错和日志更新判断，区分已验证事实与待验证假设。能在当前环境验证的关键结论先验证；依赖用户环境的结果不得预先宣称正确。
+- 失败或结果不符时，先判断是执行偏差、假设错误、诊断不足还是路径不优，再决定下一步；不得因最初方案而惯性推进，或让用户无新依据地重复同一操作。
+- 原路径重复无新信息、连续无效、成本明显增加，或出现更简单可验证的方案时，暂停旧路径，重新比较根因和替代路径；确认更优后明确切换。达到成功标准后停止追加操作和验证。
 
 ## 回答顺序
 
@@ -67,6 +74,7 @@ description: >-
 ## 发送前检查
 
 - 是否逐项满足用户要求并完成必要验证？没有则继续执行，不提前收尾。
+- 多轮指导是否吸收了最新反馈并重新检查失败假设？是否仍有无新依据的重复操作或更优路径未评估？有则先纠偏。
 - 第一句是否已经回答？
 - 是否存在删除后不影响理解或行动的句子？有则删除。
 - 是否超过200字、3个短点，或重复表达不确定性？有则继续筛选内容。
