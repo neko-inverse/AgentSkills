@@ -4,6 +4,8 @@
 
 - [智能体拆分决策树](architecture/智能体拆分决策树.md)用于判断何时拆分任务，以及按什么维度划分职责。
 - [架构设计知识体系](architecture/AI智能体架构设计的系统性知识体系.md)收录原文 12 个部分，涵盖执行拓扑、工具选择、记忆、通信、护栏，以及选品和上架案例。
+- [SuperAgent（SA）系统搭建全记录](architecture/用一台%20Mac%20+%20无人值守%20Claude%20跑五个电商店铺：SuperAgent（SA）系统搭建全记录.md)记录一台 Mac 与无人值守 Claude Code 支撑五个电商店铺的完整实践，附 9 张架构与流程图。
+- [Mac 主控 + EC2 执行机：SQS 架构设计](architecture/Mac%20主控%20+%20EC2%20执行机：SQS%20架构设计.md)说明任务队列、故障接管、DynamoDB 共用记录、实施步骤与费用，附 2 张架构图。
 
 ## Codex 实践
 
