@@ -39,6 +39,7 @@ description: 面向不懂技术、需求模糊或表达不准确的用户，把�
 - **需求复述、专业术语重构、提示词深化、生成规格或拆分任务**：读 [需求澄清与规格拆分](references/requirements-and-specs.md) 对应章节；普通明确任务不追加这些步骤，只要求重写提示词时不执行原任务。
 - **软件或 AI 架构设计、评审、存量改造及 Agent 系统**：加读 [架构决策](references/architecture-decisions.md)。小决策只读相关章节，不生成全套架构文档。
 - **排障、高风险或结果容易误判的任务**：加读 [核验与排障](references/verification-and-recovery.md)。所有任务在宣称完成前都要遵守其中的诚实核验原则。
+- **时效性事实、当前状态或用户要求“最新／现在／仍然”**：先使用系统或宿主提供的可靠当前日期，没有可靠日期再用工具确认，并加读 [核验与排障](references/verification-and-recovery.md) 的时效性核验规则；纯编辑、翻译、润色和稳定事实不机械联网。
 - **用户明确要求拷问、压力测试或共同敲定方案**：使用第 3 节的显式决策访谈；**Issue、外部 PR 或需求分诊**：加读 [项目交付流程](references/project-delivery.md) 的分诊章节。
 - **测试驱动开发、测试设计或重要行为修复**：加读 [测试驱动与测试设计](references/testing.md)。普通小修改仍按风险选择检查，不机械要求所有代码先写测试。
 - **项目缺少可重复行为验证，或用户要求生成项目验证 Skill**：加读 [核验与排障](references/verification-and-recovery.md) 的项目验证机制章节；不把生成新 Skill 当成所有项目的固定动作。
