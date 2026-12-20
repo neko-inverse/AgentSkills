@@ -1,0 +1,10 @@
+node_modules/
+.env*
+.fetch-*/
+*.log
+*.mp4
+*.m4s
+*.m4a
+*.webm
+*.har
+*.zip

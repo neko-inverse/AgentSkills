@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "B站参考视频 · 本机助手",
+  "description": "为本机指定的一条视频读取播放器清单，不读取 Cookie，不访问其他站点。",
+  "version": "1.1.0",
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [
+    { "matches": ["http://127.0.0.1/bili-video-v2/*"], "js": ["local.js"], "run_at": "document_end" },
+    { "matches": ["https://www.bilibili.com/video/*"], "js": ["relay.js"], "run_at": "document_start" },
+    { "matches": ["https://www.bilibili.com/video/*"], "js": ["player.js"], "run_at": "document_start", "world": "MAIN" }
+  ]
+}
