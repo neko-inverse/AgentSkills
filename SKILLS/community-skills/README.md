@@ -22,7 +22,7 @@
 
 ## 工程与安全
 
-[代码工程类](代码工程类.md) · [技术爬爬虾视频精选 14 项](视频精选-BV1vfyczoE7U.md) · 作者全集：[Matt 39](collections/mattpocock-skills.md) / [土豆姐 pstack 60 + 3](collections/pstack.md)。查全集按作者页搜名称，精选另有单项快照。
+[代码工程类](代码工程类.md) · [技术爬爬虾视频精选 14 项](视频精选-BV1vfyczoE7U.md) · 作者全集：[Matt 39](collections/mattpocock-skills.md) / [土豆姐 pstack 60 + 3](collections/pstack.md)。精选原件只存于全集。查版本看[清单](snapshots/index.json)的 `collection` 和 `entry`。
 
 - 大改动漏审文件、评审覆盖率 → `open-code-review-delegate`（需 OCR CLI，不是文字识别）。
 - 简化实现、控制范围 → Ponytail、Stop That Shit；对照假设与验收 → Karpathy Guidelines（`karpathy-guidelines`）。

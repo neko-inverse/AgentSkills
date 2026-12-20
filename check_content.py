@@ -126,6 +126,7 @@ def check_collections():
     ids = {p.stem for p in folder.glob("*.zip")}
     require(len(ids) == len(items) and ids == {item["id"] for item in items},
             "Collection ZIP inventory differs")
+    members = {}
     for item in items:
         key = item["id"]
         require(item["approved"] is False and item["archive"] == f"{key}.zip",
@@ -147,10 +148,15 @@ def check_collections():
             require(len(entries) == item["skill_entries"] and
                     all(notes.count(f"]({upstream}{entry})") == 1 for entry in entries),
                     f"Incomplete collection index: {key}")
-    return len(items)
+            for entry in entries:
+                url = upstream + entry
+                require(url not in members, f"Duplicate collection entry: {entry}")
+                prefix = entry.removesuffix("SKILL.md")
+                members[url] = (key, sum(n.startswith(prefix) and not n.endswith("/") for n in names))
+    return len(items), members
 
 
-def check_catalog():
+def check_catalog(members):
     routes = read("FIND.md")
     require("](FIND.md)" in read("README.md"), "Missing search entry")
     for section in ("Prompt", "SKILLS", "SKILLS/community-skills", "Agents", "Tools"):
@@ -173,13 +179,27 @@ def check_catalog():
     require(manifest["purpose"] == "archive-only", "Expected archive-only manifest")
     ids = [item["id"] for item in manifest["skills"]]
     require(len(ids) == len(set(ids)), "Duplicate snapshot ID")
-    require({p.stem for p in folder.glob("*.zip")} == set(ids), "ZIP inventory differs")
+    standalone = {item["id"] for item in manifest["skills"] if "collection" not in item}
+    require({p.stem for p in folder.glob("*.zip")} == standalone, "ZIP inventory differs")
     for item in manifest["skills"]:
         key = item["id"]
         require(item["approved"] is False, f"Approval in archive: {key}")
         require(item["archive"] == f"{key}.zip", f"Archive name: {key}")
-        require(f"`{key}`" in index and f"](snapshots/{key}.zip)" in notes,
-                f"Missing catalog entry: {key}")
+        require(index.count(f"`{key}`") == 1, f"Missing or ambiguous catalog entry: {key}")
+        entry = item["entry"]
+        upstream = f"{item['source']}/blob/{item['commit']}/{entry}"
+        require(f"]({upstream})" in notes, f"Missing pinned source: {key}")
+        if "collection" in item:
+            require(members.get(upstream) == (item["collection"], item["skill_files"]),
+                    f"Collection member mismatch: {key}")
+            ref = item["archive_ref"]
+            require(re.fullmatch(r"[0-9a-f]{40}", ref) and
+                    re.fullmatch(r"[0-9a-f]{64}", item["sha256"]) and
+                    f"/{ref}/SKILLS/community-skills/snapshots/{key}.zip)" in notes,
+                    f"Missing historical download: {key}")
+            continue
+        require(upstream not in members, f"Already archived in collection: {key}")
+        require(f"](snapshots/{key}.zip)" in notes, f"Missing snapshot link: {key}")
         path = folder / item["archive"]
         require(hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"],
                 f"Snapshot SHA-256 mismatch: {key}")
@@ -190,16 +210,13 @@ def check_catalog():
             require(all(not n.startswith("/") and ".." not in n.split("/")
                         and "\\" not in n and ":" not in n for n in names),
                     f"Unsafe member path: {key}")
-            entry = item["entry"]
             require([n for n in names if n.split("/")[-1] == "SKILL.md"] == [entry],
                     f"Skill entry mismatch: {key}")
-            upstream = f"{item['source']}/blob/{item['commit']}/{entry}"
-            require(f"]({upstream})" in notes, f"Missing pinned source: {key}")
             prefix = entry.removesuffix("SKILL.md")
             count = sum(n.startswith(prefix) and not n.endswith("/") for n in names)
             require(count == item["skill_files"], f"File count mismatch: {key}")
             require(archive.testzip() is None, f"Damaged snapshot: {key}")
-    return len(ids)
+    return len(standalone), len(ids) - len(standalone)
 
 
 def check_documents():
@@ -234,12 +251,13 @@ def main():
     check_agents()
     check_prompts()
     check_skills()
-    snapshots = check_catalog()
-    collections = check_collections()
+    collections, members = check_collections()
+    snapshots, references = check_catalog(members)
     documents = check_documents()
     print(f"PASS: FlowUs: 3 source hashes, {archives} export ZIP comparisons, "
           f"4 agent sections, 7 original skill entries, 28 prompts / 10 categories; "
-          f"catalog: {snapshots} single skills + {collections} collections (archive-only); "
+          f"catalog: {snapshots} single ZIPs, {references} references into "
+          f"{collections} collections (archive-only); "
           f"{documents} Markdown documents")
 
 

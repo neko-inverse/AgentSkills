@@ -195,7 +195,9 @@
       "archive": "in-your-own-words.zip",
       "sha256": "4da686cb4b91c793b64ca30c9af0ae84b2e6dd3cd05d6a7d637fe13bd437427b",
       "skill_files": 1,
-      "approved": false
+      "approved": false,
+      "collection": "pstack",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "grilling",
@@ -210,7 +212,9 @@
       "archive": "grilling.zip",
       "sha256": "2ef39cd66c4c27467a51c3db6a85958762d317e5638f3b711cc7639d2268a9c2",
       "skill_files": 2,
-      "approved": false
+      "approved": false,
+      "collection": "mattpocock-skills",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "reframe",
@@ -225,7 +229,9 @@
       "archive": "reframe.zip",
       "sha256": "afef6e3df78f34d1369ae5350296ee942db6d80f594e70e8c6dee6efd7195b07",
       "skill_files": 1,
-      "approved": false
+      "approved": false,
+      "collection": "pstack",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "sharpen",
@@ -240,7 +246,9 @@
       "archive": "sharpen.zip",
       "sha256": "7d62d078cd8692f26fc1c2c5499000b1d535713b4b6aafdf991757165509f1e9",
       "skill_files": 1,
-      "approved": false
+      "approved": false,
+      "collection": "pstack",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "to-spec",
@@ -255,7 +263,9 @@
       "archive": "to-spec.zip",
       "sha256": "80f1c9b994bb8839e1e3e73ce9f1f9c00d8e4cbc440c36c594fbc4a076225f78",
       "skill_files": 2,
-      "approved": false
+      "approved": false,
+      "collection": "mattpocock-skills",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "to-tickets",
@@ -270,7 +280,9 @@
       "archive": "to-tickets.zip",
       "sha256": "e2c4c65c21b30dfc34031ea364b66c9746bc4c8f58979b84625082ff34b221fa",
       "skill_files": 2,
-      "approved": false
+      "approved": false,
+      "collection": "mattpocock-skills",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "create-verification-skill",
@@ -285,7 +297,9 @@
       "archive": "create-verification-skill.zip",
       "sha256": "a4870a5784a6adde02b563a6844790afb60bb203b2a734714b4a47b1eee33059",
       "skill_files": 4,
-      "approved": false
+      "approved": false,
+      "collection": "pstack",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "matt-tdd",
@@ -300,7 +314,9 @@
       "archive": "matt-tdd.zip",
       "sha256": "65ef8e74e699d18e4e602c67d8339387a2868f5f405a7ebd40485a747308f4db",
       "skill_files": 4,
-      "approved": false
+      "approved": false,
+      "collection": "mattpocock-skills",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "handoff",
@@ -315,7 +331,9 @@
       "archive": "handoff.zip",
       "sha256": "e479cfaf6354dc4c465dbc856e0caeb317631c82f1f95b47967c0896b181d7de",
       "skill_files": 2,
-      "approved": false
+      "approved": false,
+      "collection": "mattpocock-skills",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "bro",
@@ -330,7 +348,9 @@
       "archive": "bro.zip",
       "sha256": "085abe934fe00e7c82e5aaa9b1202ca8735476fb44817a67069e84bb7a882281",
       "skill_files": 1,
-      "approved": false
+      "approved": false,
+      "collection": "pstack",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "correct",
@@ -345,7 +365,9 @@
       "archive": "correct.zip",
       "sha256": "495b35eb72763479598c41a685a252ce8a8e2d8902b003aaacf2603cfea10335",
       "skill_files": 1,
-      "approved": false
+      "approved": false,
+      "collection": "pstack",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "retro",
@@ -360,7 +382,9 @@
       "archive": "retro.zip",
       "sha256": "e6d8a27c639dd6ced7f61c9295bdc7733e2d6184b3f89e985d872600ce93a90c",
       "skill_files": 2,
-      "approved": false
+      "approved": false,
+      "collection": "mattpocock-skills",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "no-prose",
@@ -375,7 +399,9 @@
       "archive": "no-prose.zip",
       "sha256": "1ea44dc261353e327fde8999e0414e60c3959f23e0e64ab577c75aaf9cebb17e",
       "skill_files": 1,
-      "approved": false
+      "approved": false,
+      "collection": "pstack",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "improve-codebase-architecture",
@@ -390,7 +416,9 @@
       "archive": "improve-codebase-architecture.zip",
       "sha256": "4662d32623d98d1035f5f02987e8995a5a5f78fd01832e591889d9a2adf9d588",
       "skill_files": 3,
-      "approved": false
+      "approved": false,
+      "collection": "mattpocock-skills",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "grill-me",
@@ -405,7 +433,9 @@
       "archive": "grill-me.zip",
       "sha256": "e68eadeddb470ef45aac463d6463b7f8c4720edccb64ee020a088a5d3cc31795",
       "skill_files": 2,
-      "approved": false
+      "approved": false,
+      "collection": "mattpocock-skills",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     },
     {
       "id": "pstack-tdd",
@@ -420,7 +450,9 @@
       "archive": "pstack-tdd.zip",
       "sha256": "c95928f0129c9ea2b2322999f302ed290082ea31fe30733c5eb11a2436975404",
       "skill_files": 1,
-      "approved": false
+      "approved": false,
+      "collection": "pstack",
+      "archive_ref": "41a4d036a40185ab3a0427d9015d7960e1d64f5b"
     }
   ]
 }

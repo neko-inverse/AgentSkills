@@ -21,20 +21,13 @@
 
 ## 技术爬爬虾视频 · 14 项精选与 2 项补充
 
-[按时间看演示与适用场景](../视频精选-BV1vfyczoE7U.md) · [作者全集另存](../collections/README.md)。以下单项 ZIP 均附各自的 MIT 许可，按视频表格顺序列出。与全集中的对应文件同源，不重复计算。
-
-| 阶段 | 单项 ZIP |
-| --- | --- |
-| 需求设计 | [in-your-own-words](in-your-own-words.zip)、[grilling](grilling.zip)、[reframe](reframe.zip)、[sharpen](sharpen.zip)、[to-spec](to-spec.zip)、[to-tickets](to-tickets.zip) |
-| 计划实施 | [create-verification-skill](create-verification-skill.zip)、[Matt 的 tdd](matt-tdd.zip)、[handoff](handoff.zip)、[bro](bro.zip) |
-| 复盘审核 | [correct](correct.zip)、[retro](retro.zip)、[no-prose](no-prose.zip)、[improve-codebase-architecture](improve-codebase-architecture.zip) |
-| 另外提到 | [grill-me 快捷入口](grill-me.zip)、[pstack 的 tdd](pstack-tdd.zip) |
+[视频专页](../视频精选-BV1vfyczoE7U.md)保留时间点、原文和历史单项下载。当前原件只在[两套作者全集](../collections/README.md)中保存，按 `collection` 匹配[全集清单](../collections/index.json)中的 `id`，再用 `entry` 定位包内文件。
 
 ## 版本与权限
 
 `index.json` 是收藏清单，**不是 Find My Skill 的可执行白名单**。`queries` 是本地编写的中文检索线索，`exclude` 用于排除相近却不适合的任务，`conditions` 记录依赖和副作用。全部 `approved: false`，不能因命中、已下载或能打开而自动使用。没有批准记录时应当没有可自动调用的结果。
 
-`source` + `commit` + `entry` 指向核对过的原件。`archive` 是本目录下文件名，`sha256` 针对整个 ZIP，`skill_files` 只数技能子目录中的文件，不计外加许可。更新时需另核提交、内容差异、依赖和授权。摘要只验证一致性，不保证运行安全；原文里的 `latest`、外部服务和模型没有被这份快照固定。
+`source` + `commit` + `entry` 指向上游原件。无 `collection` 时，`archive` 是本目录的文件名；有 `collection` 时，`archive` 和 `sha256` 指本库 `archive_ref` 提交中的历史单项 ZIP，不是当前本地路径和全集摘要。`skill_files` 只数技能子目录中的文件，不计外加许可。更新时需另核提交、内容差异、依赖和授权。摘要只验证一致性，不保证运行安全；原文里的 `latest`、外部服务和模型没有被这份快照固定。
 
 ## 许可与来源
 
