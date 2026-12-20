@@ -1,8 +1,13 @@
-# SKILLS
+# SKILLS · 自定义技能
 
-| 目录 | 收录内容 |
-| --- | --- |
-| [Community Skills · 第三方技能](community-skills/README.md) | 8 个上游项目，按 5 种用途收录简介和项目链接。见[代码工程类：Matt Pocock 与 Lauren Tan 的技能速查](community-skills/代码工程类.md) |
-| [Custom Skills · 自定义技能](custom-skills/) | [concise-direct](custom-skills/concise-direct/SKILL.md)，用于简洁直答；[context-driven-architect](custom-skills/context-driven-architect/SKILL.md)，用于基于实际约束做系统与 Agent 架构决策；[名缰 · Reins of Renown](custom-skills/reins-of-renown/SKILL.md)（原 Zero to Done，调用 `/reins-of-renown`），用于把模糊需求转化为经核验的完整成果，覆盖任务分流、架构、排障与通俗表达；[intent-brief](custom-skills/intent-brief/SKILL.md)，用于将零散口述整理为专业需求或可独立使用的提示词，也可按要求直接做。两者可独立使用，无需一起安装；[autonomous-project-director](custom-skills/autonomous-project-director/SKILL.md)，用于以可验证规格、架构决策、状态恢复和独立验收统筹自主项目交付。每个技能使用独立目录，以 `SKILL.md` 为入口 |
+[仓库首页](../README.md) · [第三方技能另查社区目录](community-skills/README.md) · [FlowUs 导出原文](../.archive/flowus/skills.md)
 
-[仓库首页](../README.md) · [FlowUs 导出原文](../.archive/flowus/skills.md)
+每项有独立目录，链接指向本库原文，不表示已安装或可自动调用。查用途读表即可。
+
+| 需要的结果 | 入口 | 容易混淆的情况 |
+| --- | --- | --- |
+| 把零散口述整理成需求、专业描述或可交给别人的提示词 | [intent-brief](custom-skills/intent-brief/SKILL.md) | 已说清要直接完成的事，不因为口语化就改成交提示词 |
+| 根据实际约束选择系统边界、组件或 Agent 架构 | [context-driven-architect](custom-skills/context-driven-architect/SKILL.md) | 只找已有设计案例看 [Agents](../Agents/README.md) |
+| 统筹多阶段自主交付，处理状态恢复与独立验收 | [autonomous-project-director](custom-skills/autonomous-project-director/SKILL.md) | 小修复不启动项目流程 |
+| 保留必要事实，缩短答复 | [concise-direct](custom-skills/concise-direct/SKILL.md) | 要复制极简提示词看 [Prompt](../Prompt/README.md) 的 10.1 |
+| 从模糊目标到调查、执行和验收的通用方法 | [reins-of-renown](custom-skills/reins-of-renown/SKILL.md) · 名缰，原 Zero to Done | 不因它覆盖多领域而重复加载专项技能 |

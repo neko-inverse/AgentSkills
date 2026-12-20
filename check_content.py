@@ -118,9 +118,60 @@ def check_skills():
     require(total == 7, "Expected six community skills and one custom skill")
 
 
+def check_catalog():
+    routes = read("FIND.md")
+    require("](FIND.md)" in read("README.md"), "Missing search entry")
+    for section in ("Prompt", "SKILLS", "SKILLS/community-skills", "Agents", "Tools"):
+        require(f"]({section}/README.md)" in routes, f"Missing route: {section}")
+    custom = read("SKILLS/README.md")
+    for skill in (ROOT / "SKILLS/custom-skills").glob("*/SKILL.md"):
+        link = skill.relative_to(ROOT / "SKILLS").as_posix()
+        require(f"]({link})" in custom, f"Unlisted custom skill: {link}")
+
+    community = ROOT / "SKILLS/community-skills"
+    require(not any(community.rglob("SKILL.md")), "Unpacked community skill")
+    index = read(community / "README.md")
+    topics = list(community.glob("*类.md"))
+    for topic in topics:
+        require(f"]({topic.name})" in index, f"Unlisted topic: {topic.name}")
+    notes = "\n".join(read(topic) for topic in topics)
+    folder = community / "snapshots"
+    manifest = json.loads(read(folder / "index.json"))
+    require(manifest["purpose"] == "archive-only", "Expected archive-only manifest")
+    ids = [item["id"] for item in manifest["skills"]]
+    require(len(ids) == len(set(ids)), "Duplicate snapshot ID")
+    require({p.stem for p in folder.glob("*.zip")} == set(ids), "ZIP inventory differs")
+    for item in manifest["skills"]:
+        key = item["id"]
+        require(item["approved"] is False, f"Approval in archive: {key}")
+        require(item["archive"] == f"{key}.zip", f"Archive name: {key}")
+        require(f"`{key}`" in index and f"](snapshots/{key}.zip)" in notes,
+                f"Missing catalog entry: {key}")
+        path = folder / item["archive"]
+        require(hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"],
+                f"Snapshot SHA-256 mismatch: {key}")
+        with ZipFile(path) as archive:
+            names = archive.namelist()
+            require(len(names) == len(set(names)) and "LICENSE" in names,
+                    f"Duplicate member or missing license: {key}")
+            require(all(not n.startswith("/") and ".." not in n.split("/")
+                        and "\\" not in n and ":" not in n for n in names),
+                    f"Unsafe member path: {key}")
+            entry = item["entry"]
+            require([n for n in names if n.split("/")[-1] == "SKILL.md"] == [entry],
+                    f"Skill entry mismatch: {key}")
+            upstream = f"{item['source']}/blob/{item['commit']}/{entry}"
+            require(f"]({upstream})" in notes, f"Missing pinned source: {key}")
+            prefix = entry.removesuffix("SKILL.md")
+            count = sum(n.startswith(prefix) and not n.endswith("/") for n in names)
+            require(count == item["skill_files"], f"File count mismatch: {key}")
+            require(archive.testzip() is None, f"Damaged snapshot: {key}")
+    return len(ids)
+
+
 def check_documents():
-    documents = [ROOT / "README.md"]
-    for directory in ("Prompt", "SKILLS", "Agents", ".archive"):
+    documents = [ROOT / name for name in ("README.md", "FIND.md", "COLLECT.md")]
+    for directory in ("Prompt", "SKILLS", "Agents", "Tools", ".archive"):
         documents.extend((ROOT / directory).rglob("*.md"))
     for path in documents:
         content = path.read_text(encoding="utf-8")
@@ -150,9 +201,11 @@ def main():
     check_agents()
     check_prompts()
     check_skills()
+    snapshots = check_catalog()
     documents = check_documents()
-    print(f"PASS: 3 source hashes; {archives} ZIP comparisons; 4 agent sections; "
-          f"7 skill entries; 28 prompts / 10 categories; {documents} Markdown documents")
+    print(f"PASS: FlowUs: 3 source hashes, {archives} export ZIP comparisons, "
+          f"4 agent sections, 7 original skill entries, 28 prompts / 10 categories; "
+          f"catalog: {snapshots} community ZIPs (archive-only); {documents} Markdown documents")
 
 
 if __name__ == "__main__":
