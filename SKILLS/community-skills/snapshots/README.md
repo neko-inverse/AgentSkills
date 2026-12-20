@@ -19,6 +19,17 @@
 | 大改动都审到哪些文件 | [open-code-review-delegate](open-code-review-delegate.zip) | 需 OCR CLI、Git 及宿主模型 |
 | 批量旁白、转写、分段配音 | [voicestudio](voicestudio.zip) | 需后端、模型及相应用途许可 |
 
+## 技术爬爬虾视频 · 14 项精选与 2 项补充
+
+[按时间看演示与适用场景](../视频精选-BV1vfyczoE7U.md) · [作者全集另存](../collections/README.md)。以下单项 ZIP 均附各自的 MIT 许可，按视频表格顺序列出。与全集中的对应文件同源，不重复计算。
+
+| 阶段 | 单项 ZIP |
+| --- | --- |
+| 需求设计 | [in-your-own-words](in-your-own-words.zip)、[grilling](grilling.zip)、[reframe](reframe.zip)、[sharpen](sharpen.zip)、[to-spec](to-spec.zip)、[to-tickets](to-tickets.zip) |
+| 计划实施 | [create-verification-skill](create-verification-skill.zip)、[Matt 的 tdd](matt-tdd.zip)、[handoff](handoff.zip)、[bro](bro.zip) |
+| 复盘审核 | [correct](correct.zip)、[retro](retro.zip)、[no-prose](no-prose.zip)、[improve-codebase-architecture](improve-codebase-architecture.zip) |
+| 另外提到 | [grill-me 快捷入口](grill-me.zip)、[pstack 的 tdd](pstack-tdd.zip) |
+
 ## 版本与权限
 
 `index.json` 是收藏清单，**不是 Find My Skill 的可执行白名单**。`queries` 是本地编写的中文检索线索，`exclude` 用于排除相近却不适合的任务，`conditions` 记录依赖和副作用。全部 `approved: false`，不能因命中、已下载或能打开而自动使用。没有批准记录时应当没有可自动调用的结果。

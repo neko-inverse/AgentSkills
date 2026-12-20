@@ -118,6 +118,38 @@ def check_skills():
     require(total == 7, "Expected six community skills and one custom skill")
 
 
+def check_collections():
+    folder = ROOT / "SKILLS/community-skills/collections"
+    manifest = json.loads(read(folder / "index.json"))
+    require(manifest["purpose"] == "archive-only", "Expected archive-only collections")
+    items = manifest["collections"]
+    ids = {p.stem for p in folder.glob("*.zip")}
+    require(len(ids) == len(items) and ids == {item["id"] for item in items},
+            "Collection ZIP inventory differs")
+    for item in items:
+        key = item["id"]
+        require(item["approved"] is False and item["archive"] == f"{key}.zip",
+                f"Invalid collection record: {key}")
+        path = folder / item["archive"]
+        require(hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"],
+                f"Collection SHA-256 mismatch: {key}")
+        with ZipFile(path) as archive:
+            names = archive.namelist()
+            require(len(names) == len(set(names)) == item["files"] and
+                    item["license_path"] in names and archive.testzip() is None,
+                    f"Invalid collection contents: {key}")
+            require(all(n.startswith(item["prefix"]) and not n.startswith("/") and
+                        ".." not in n.split("/") and "\\" not in n and ":" not in n for n in names),
+                    f"Unexpected collection path: {key}")
+            entries = [n for n in names if n.endswith("/SKILL.md")]
+            notes = read(folder / f"{key}.md")
+            upstream = f"{item['source']}/blob/{item['commit']}/"
+            require(len(entries) == item["skill_entries"] and
+                    all(notes.count(f"]({upstream}{entry})") == 1 for entry in entries),
+                    f"Incomplete collection index: {key}")
+    return len(items)
+
+
 def check_catalog():
     routes = read("FIND.md")
     require("](FIND.md)" in read("README.md"), "Missing search entry")
@@ -134,6 +166,7 @@ def check_catalog():
     topics = list(community.glob("*类.md"))
     for topic in topics:
         require(f"]({topic.name})" in index, f"Unlisted topic: {topic.name}")
+    topics.extend(community.glob("视频精选-*.md"))
     notes = "\n".join(read(topic) for topic in topics)
     folder = community / "snapshots"
     manifest = json.loads(read(folder / "index.json"))
@@ -202,10 +235,12 @@ def main():
     check_prompts()
     check_skills()
     snapshots = check_catalog()
+    collections = check_collections()
     documents = check_documents()
     print(f"PASS: FlowUs: 3 source hashes, {archives} export ZIP comparisons, "
           f"4 agent sections, 7 original skill entries, 28 prompts / 10 categories; "
-          f"catalog: {snapshots} community ZIPs (archive-only); {documents} Markdown documents")
+          f"catalog: {snapshots} single skills + {collections} collections (archive-only); "
+          f"{documents} Markdown documents")
 
 
 if __name__ == "__main__":

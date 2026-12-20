@@ -31,6 +31,12 @@
 2. 在[快照目录](SKILLS/community-skills/snapshots/README.md)登记 `<id>.zip`，在[唯一版本清单](SKILLS/community-skills/snapshots/index.json)记录 `id`、`upstream_name`、`source`、`commit`、`entry`、`license`、`archive`、`sha256`、`skill_files`、`queries`、`exclude`、`conditions`、`approved: false`。分类页链接 ZIP，短索引用反引号标出本地 ID。更新时重核版本差异和依赖，不能继承信任。
 3. 追溯时按 `skills[].id` 精确筛一条，只返回所需字段。`archive` 相对清单目录，`entry` 相对 ZIP 根。确需查原件，先核对来源和摘要，再只读指定成员。摘要能发现不一致，不能证明内容安全。`archive-only` 不用来发放授权；批准范围、有效版本和运行权限由宿主另行管理。
 
+## 专题精选与作者全集
+
+视频精选按讲解顺序记录来源、时间点与容易混淆的实现，单项 ZIP 仍按上面的约定维护。明确要收整套作者资料时，另放[作者全集](SKILLS/community-skills/collections/README.md)，按固定提交保存完整仓库或所属子目录，不把同仓无关项目和生成的宿主副本算进去。全集清单记录收录前缀、许可路径、文件数、入口数和 ZIP 摘要；中文索引逐一链接到同一提交的原文。
+
+两类快照都只归档。精选是全集的子集，不能相加；查全集才打开该作者的索引，不把所有名字塞入社区短索引。更新时先对照原始 Git 文件树与许可，再同步索引和包；保留视频当时的选项，不把后来的新技能说成视频推荐。
+
 ## 入库后检查
 
 在仓库根目录运行 `python -I -X utf8 check_content.py`。这是维护时的离线全量检查，不是每次检索的准备步骤。保留 FlowUs 原件对照，另查入口、链接和社区快照。最后从 `FIND.md` 试一次自然问法、一次容易误选的相近问法、一次无匹配；确认只看所需短索引即可决定下一步。

@@ -22,12 +22,13 @@
 
 ## 工程与安全
 
-[代码工程类](代码工程类.md) · 查项目名或下面的技能名。只有委托评审有快照。
+[代码工程类](代码工程类.md) · [技术爬爬虾视频精选 14 项](视频精选-BV1vfyczoE7U.md) · 作者全集：[Matt 39](collections/mattpocock-skills.md) / [土豆姐 pstack 60 + 3](collections/pstack.md)。查全集按作者页搜名称，精选另有单项快照。
 
 - 大改动漏审文件、评审覆盖率 → `open-code-review-delegate`（需 OCR CLI，不是文字识别）。
 - 简化实现、控制范围 → Ponytail、Stop That Shit；对照假设与验收 → Karpathy Guidelines（`karpathy-guidelines`）。
 - Matt Pocock / pstack：复述、追问、术语、规格、拆工单 → `in-your-own-words`、`grilling`（`grill-me`）、`reframe`、`sharpen`、`to-spec`、`to-tickets`。
-- 验证、测试、交接、通俗重说 → `create-verification-skill`、`tdd`（Matt 新行为 / pstack 缺陷复现）、`handoff`、`bro`。
+- 验证、交接、通俗重说 → `create-verification-skill`、`handoff`、`bro`。
+- 同名 `tdd`：Matt 公开行为测试 `matt-tdd` / pstack 缺陷复现 `pstack-tdd`。
 - 防再犯、复盘、精简规则、重构 → `correct`、`retro`、`no-prose`、`improve-codebase-architecture`。
 - 防御性报告、证据分级 → [安全审计类](安全审计类.md) · Cloudflare Security Audit，仅方法参考。
 

@@ -1,0 +1,32 @@
+{
+  "as_of": "2026-12-20",
+  "purpose": "archive-only",
+  "collections": [
+    {
+      "id": "mattpocock-skills",
+      "source": "https://github.com/mattpocock/skills",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "prefix": "",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "archive": "mattpocock-skills.zip",
+      "sha256": "3b19d20af56b400f1f492032785212d4d40cd70fe63133d9a6c72327e0f00a1c",
+      "files": 240,
+      "skill_entries": 39,
+      "approved": false
+    },
+    {
+      "id": "pstack",
+      "source": "https://github.com/cursor/plugins",
+      "commit": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+      "prefix": "pstack/",
+      "license": "MIT",
+      "license_path": "pstack/LICENSE",
+      "archive": "pstack.zip",
+      "sha256": "e3161d237cdaebbe92ffa9ac02f9e8a7b75972bec4a23666c0ff292beb069ed5",
+      "files": 643,
+      "skill_entries": 63,
+      "approved": false
+    }
+  ]
+}
