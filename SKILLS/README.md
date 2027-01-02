@@ -10,5 +10,5 @@
 | 根据实际约束选择系统边界、组件或 Agent 架构 | [context-driven-architect](custom-skills/context-driven-architect/SKILL.md) | 只找已有设计案例看 [Agents](../Agents/README.md) |
 | 统筹多阶段自主交付，处理状态恢复与独立验收 | [autonomous-project-director](custom-skills/autonomous-project-director/SKILL.md) | 小修复不启动项目流程 |
 | 保留必要事实，缩短答复 | [concise-direct](custom-skills/concise-direct/SKILL.md) | 要复制极简提示词看 [Prompt](../Prompt/README.md) 的 10.1 |
-| 怀疑模型被换或“降智”，想核对路由、模型指纹和历史表现 | [model-check](custom-skills/model-check/SKILL.md) · [使用说明](custom-skills/model-check/README.md) | 默认只读；主动采样限 Windows 本机 CLIProxyAPI，指纹不能证明后台型号 |
+| 怀疑模型被换或“降智”，想核对路由、模型指纹和历史表现 | [model-check](custom-skills/model-check/SKILL.md) · [使用说明](custom-skills/model-check/README.md) | 3.0 默认只读。支持 Codex 原生与 Windows 本机代理采样，双引擎指纹无法证实后台型号 |
 | 从模糊目标到调查、执行和验收的通用方法 | [reins-of-renown](custom-skills/reins-of-renown/SKILL.md) · 名缰，原 Zero to Done | 不因它覆盖多领域而重复加载专项技能 |

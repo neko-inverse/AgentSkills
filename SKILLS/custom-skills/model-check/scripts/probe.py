@@ -64,12 +64,15 @@ def exchange(port,key,payload):
         conn.close()
 
 
-def collect(config,detector,key,pid):
+def collect(config,detector,key,pid,plan=None):
     mode=config['mode']
     tests=(detector.questions[:MODES[mode]] if mode!='ability' else
            [(i,q+'\n只返回最终答案，不解释，不使用工具。') for i,(_,q,_) in enumerate(TASKS)])
-    records=[]
-    for i,(n,prompt) in enumerate(tests,1):
+    if plan:tests=plan.questions[:plan.count]
+    records=plan.rows if plan else []
+    for idx in (plan.indices if plan else range(len(tests))):
+        n,prompt=tests[idx]
+        i=idx+1
         require(owner(config['port'])==pid,'代理进程改变，已停止')
         payload={'model':config['alias'],'messages':[{'role':'user','content':prompt}],
                  'max_tokens':8192 if mode!='ability' else 4096,'stream':False,
@@ -83,15 +86,17 @@ def collect(config,detector,key,pid):
             row['numbers']=parse(text,n)
             require(all(r['numbers'][:64]!=row['numbers'][:64] for r in records),'疑似重复回答，停止采样')
         records.append(row)
+        if plan:plan.capture()
+    if plan:return plan.record()
     return {'schema':1,'bank':DIGEST,'utc':datetime.now(timezone.utc).isoformat(timespec='seconds'),
             'config':config,'samples':records}
 
 
-def interactive(config,detector):
+def interactive(config,detector,plan=None):
     require(config['alias']!='my-astra-alias','请将示例别名 my-astra-alias 替换为实际请求 ID')
     require(sys.stdin.isatty() and sys.stdout.isatty() and sys.stdin is sys.__stdin__,'请在本机交互终端运行；不接受重定向密钥')
     pid=owner(config['port'])
-    count=MODES[config['mode']]
+    count=len(plan.indices) if plan else MODES[config['mode']]
     print(f"127.0.0.1:{config['port']} → /v1/messages | 请求 {config['alias']} | 预期 {config['expect']} | {config['effort']}")
     print(f"{config['mode']} 最多发 {count} 条独立请求，会消耗额度。脚本不重试；代理可能自行重试或换线路。")
     print('仅用于你获准测试的接口。只输入本机代理客户端密钥，不是管理密钥或上游账号令牌。空回车取消。')
@@ -100,4 +105,4 @@ def interactive(config,detector):
         key=getpass('确认本次检测，输入本机 API Key（隐藏）：').strip()
     require(bool(key),'已取消，未发送请求')
     require(key.isascii() and key.isprintable() and len(key)<=1024,'本机密钥格式异常')
-    return collect(config,detector,key,pid)
+    return collect(config,detector,key,pid,plan)

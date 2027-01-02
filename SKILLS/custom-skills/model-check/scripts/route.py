@@ -56,6 +56,9 @@ def summarize_session(path,sid):
 
 
 def status():
+    if 'CODEX_THREAD_ID' in os.environ:
+        from codex_session import show
+        return show()
     sid=os.environ.get('CLAUDE_CODE_SESSION_ID','')
     try:
         u=urlsplit(os.environ.get('ANTHROPIC_BASE_URL',''))

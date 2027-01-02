@@ -1,35 +1,55 @@
-# Model Check ｜ 我这次用到的是什么模型？
+# Model Check 3.0
 
-优先查记录，必要时才花额度发题。能看出探针表现是否明显偏向别的系列，不能透过代理证明上游加载的权重。**命令中的请求别名是实际入口，预期型号是你要验证的目标，两者可以不同。**
+用同一次请求的客户端记录查可见的转路由，用额外授权的数字题判断行为更接近哪个系列，再用固定任务对比表现。三种结果分别报告。服务商没有披露的静默换模仍可能无法确认。
 
-## 使用入口
+保留整个 `model-check` 文件夹。宿主发现 [SKILL.md](SKILL.md) 后，可说“检查当前模型路由”或“测一轮指纹”。项目里的普通副本不会自动注册为全局技能。下面也可直接运行。示例从含有该文件夹的上一级项目目录执行。
 
-这是完整的 `model-check` 技能文件夹。安装到 Claude Code 时保留整个文件夹，个人技能放在 `~/.claude/skills/model-check/`，只在某项目使用则放到该项目的 `.claude/skills/model-check/`。确认 `SKILL.md` 就在这个目录下，不要多套一层。发现同名技能时先比较，不要直接覆盖。无需安装 Python 包或改客户端设置。使用 Python 3.10 或更高版本。
-
-| 安装后输入 | 得到什么 |
-|---|---|
-| `/model-check` | 只读看当前主会话的请求名、响应标签和能拿到的模型头。没有证据就说缺失。 |
-| `/model-check quick` | 明确要实测当前线路：最多 3 条数字题，查看相似度、分开看和去掉一题后会不会翻转。 |
-| `/model-check deep` | 最多 9 条数字题，保留每轮分歧。不是先测 3 条再测 9 条。 |
-| `/model-check ability --save` | 最多 6 道小题，本机保存每题对错，供以后同条件比较。不是智商分或算力表。 |
-| `/model-check history` | 只比较主动加了 `--save` 的本机历史。快速和深度也支持保存。 |
-| `/model-check replay 路径` | 对本技能保存的 JSON 或早期三题版 `round.jsonl` 离线复算。旧版可补 `--expect gpt-6.3-astra`。 |
-| `/model-check selftest` | 只用三组已知公开答案验证程序。不是你当前账号的检测。 |
-
-**实测前**，确认要测的确实是终端显示的端口和别名，只对已获准的服务进行。当前主动模式支持 Windows 的本机 CLIProxyAPI，使用非流式 `/v1/messages`。在终端出现隐藏输入提示后，输入代理的**客户端密钥**，不要输入管理密钥、账号密码或上游令牌，不要把密钥贴到聊天里。空回车取消。每次单独授权。脚本不保留密钥，不打开代理或 Claude 的设置，不发送聊天内容，不自动重试，不把数据传给指纹网站。代理如何分配账号、记日志和重试由它自己决定。
-
-## 不安装也能先试
-
-在包含 `model-check` 文件夹的目录，下面这条 PowerShell 命令只用公开数据、不会发请求：
+## 先做免费检查
 
 ```powershell
-python -I -X utf8 .\model-check\scripts\check.py selftest
+python -I -B -X utf8 .\model-check\scripts\check.py status
+python -I -B -X utf8 .\model-check\scripts\check.py selftest
 ```
 
-要实测，先把示例别名 `my-astra-alias` 换成客户端实际请求的名称，再核对 `--expect`（预期上游）、`--effort`（请求强度）和 `--port`（本机端口）。**输入密钥后会消耗额度，最多 3 条。** 它只能检测此刻新发出的请求，不能追溯以前的回复。
+第一条要在当前助手会话内执行，独立终端可能没有线程 ID。第二条离线跑 3 个公开对照，6.2 Astra 只报 Astra 是预期行为，两个引擎在这个版本上有分歧。
+
+只读路由和能力题使用 Python 3.10+ 标准库。计算数字指纹还需可从 PATH 找到的 Node.js 22.13+，须支持 `--permission`。本机验证用 Python 3.14 和 Node.js 26.15。保留 assets 目录原始字节。加载时核对 SHA-256，无需 npm install、数据库服务或检测站账号。
+
+## 原生 Codex 或 Mira 中的 Codex
+
+**下面的主动命令会消耗模型额度。** 预期型号只参与比较，不改变实际请求。`preflight` 可单独验证临时线程隔离，会启动客户端，不发题。
 
 ```powershell
-python -I -X utf8 .\model-check\scripts\check.py quick --alias my-astra-alias --expect gpt-6.3-astra --effort high --port 8317
+python -I -B -X utf8 .\model-check\scripts\check.py native quick --expect gpt-6.3-astra --confirm
 ```
 
-[证据与误判案例](references/evidence.md) · [技能入口](SKILL.md) · [Dubias 数据许可](references/DUBIAS-LICENSE.txt)
+默认 3 题，不保存。`deep` 分三组共 9 题。`ability` 只做 6 道能力题。`audit` 先做能力再做指纹，合计 9 题。每题单开临时线程。客户端设置一致仍无法保证和原对话使用同一个后端。遇到错误或重试通知立即停下。
+
+### 分次测或从断点继续
+
+仅在需要恢复且同意把数字和检测条件写到本机时这样运行。下面演示先发两题，离线检查，再获准补最后一题的过程。第一条需要一个尚不存在的新目录，第三条会新增一次提交。
+
+```powershell
+python -I -B -X utf8 .\model-check\scripts\check.py native quick --expect gpt-6.3-astra --confirm --budget 2 --checkpoint .\mc-round-01
+python -I -B -X utf8 .\model-check\scripts\check.py replay .\mc-round-01
+python -I -B -X utf8 .\model-check\scripts\check.py native quick --expect gpt-6.3-astra --confirm --resume .\mc-round-01 --budget 1
+```
+
+如果第二题失败、第一题保存成功，回放会显示一条有效回答。补齐需要再提交两道题，新增上限要在授权范围内。一个断点只能由一个进程操作。超过一小时、切换请求设置、客户端版本变化、文件损坏或不连续时无法续测。强制结束后如果残留 `.running`，只回放，不并发重启。校验和只能发现部分意外变动，不能验证样本来源。代理换账号或内部换线未必可见。
+
+### 对比不同条件
+
+- 固定题组用于主要判断。`--suite multi --seed 27` 在 11 种语言中组合题面，省略种子会自动生成并打印。`deep --suite context` 在中间三题前添加固定背景。两种额外题组未单独校准，最多报告系列。
+- Windows 本机 CLIProxyAPI 的参数见 [技能入口](SKILL.md)。支持同样的 quick、deep、断点和题组。仅在自己的交互终端隐藏输入客户端密钥。不要在对话中提供 Key。
+- `--save` 单独把完整组存到 `~/.model-check/history/`，用 `history` 看同条件对比。历史和断点均为明文本地文件，避免放入会同步的仓库。`replay` 也能读已保存的完整 JSON 或旧的三题 round.jsonl。回放按 3.0 算法重新评分。
+
+## 不给网站密钥的手动检测
+
+```powershell
+python -I -B -X utf8 .\model-check\scripts\check.py prompts
+python -I -B -X utf8 .\model-check\scripts\check.py manual .\1.txt .\2.txt .\3.txt --expect gpt-6.3-astra
+```
+
+两条命令本身都不发题。中间需要在获准测试的客户端分别新建空白会话作答，会用掉相应额度。按顺序把每条原始数字回答保存到一个 UTF-8 文本文件，不带题面、日志或其他文字。可以只导入前一或两条看初排。多语种时两条命令都加同一组 `--suite multi --seed 27`。没有核实外部题面时避免套用。
+
+[核验方法与误判案例](references/evidence.md) · [两套引擎及数据的 MIT 许可](references/DUBIAS-LICENSE.txt)

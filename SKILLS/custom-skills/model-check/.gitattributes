@@ -1,0 +1,2 @@
+# Preserve the byte-exact reference files and the checked JS manifest on Windows.
+assets/** -text
