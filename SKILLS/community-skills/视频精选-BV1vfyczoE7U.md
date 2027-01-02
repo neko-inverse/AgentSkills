@@ -4,6 +4,11 @@
 
 《盘点外网AI高手的Skills，解读Matt跟土豆姐AI核心思想》｜BV1vfyczoE7U｜20:42。按[11:06 的三阶段表](https://www.bilibili.com/video/BV1vfyczoE7U/?t=666)和[20:18 的作者分组](https://www.bilibili.com/video/BV1vfyczoE7U/?t=1218)核对，**6 + 4 + 4 个主题，两位作者各 7 项**。回看时间定位到相应话题附近，表内是讲解摘要和固定版本核对，不是逐字稿。
 
+**片中两套技能的原仓库**
+
+- Matt Pocock 的 [mattpocock/skills](https://github.com/mattpocock/skills) 收录了 `grilling`、`to-spec`、`tdd` 等技能。
+- Lauren Tan（土豆姐）的 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 位于 [cursor/plugins](https://github.com/cursor/plugins) 仓库。直接打开 pstack 就能找到 `bro`、`correct`、`create-verification-skill` 等技能。
+
 **只看三项时**，片尾[20:30](https://www.bilibili.com/video/BV1vfyczoE7U/?t=1230)给出的组合是：开工前用 `grilling` 把问题问透，实施中用 `bro` 把话讲明白，纠错后用 `correct` 改进工作环境。无需整套安装。
 
 技能名链接到上游固定版本。原件和 MIT 许可只在[作者全集](collections/README.md)保存一份；单项 ZIP 链接指向本库已发布的固定历史版本，方便按需下载。**下列 14 项加文末 2 项都已包含在全集中，不额外累加。**
